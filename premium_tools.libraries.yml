@@ -1,0 +1,6 @@
+scroll_to_command:
+  version: 1.0
+  js:
+    js/scrollToCommand.js: {}
+  dependencies:
+    - core/drupal.ajax

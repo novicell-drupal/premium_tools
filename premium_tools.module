@@ -1,0 +1,48 @@
+<?php
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Render\Renderer;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Template\Attribute;
+use Drupal\atoms\Atom;
+use Drupal\atoms\AtomsViewBuilder;
+use Drupal\atoms\AtomsBuilder;
+use Drupal\atoms\AtomsManager;
+use Drupal\atoms\ViewableAtom;
+
+/**
+ * Implements hook_locale_translation_projects_alter().
+ */
+function premium_tools_locale_translation_projects_alter(&$projects) {
+  $module_handler = \Drupal::service('module_handler');
+  $path = $module_handler->getModule('premium_tools')->getPath();
+  $projects['premium_tools']['info']['interface translation server pattern'] = $path.'/translations/%language.po';
+}
+
+/**
+ * Implements hook_theme().
+ */
+function premium_tools_theme($existing, $type, $theme, $path) {
+  return [
+    'button_with_target' => [
+      'variables' => [
+        'title' => NULL,
+        'url_title' => NULL,
+        'url' => NULL,
+        'target_blank' => FALSE,
+        'button_style' => '',
+      ],
+    ],
+    'link_with_target' => [
+      'variables' => [
+        'title' => NULL,
+        'url_title' => NULL,
+        'url' => NULL,
+        'target_blank' => FALSE,
+      ],
+    ]
+  ];
+
+}

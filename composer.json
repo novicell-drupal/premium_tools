@@ -1,0 +1,11 @@
+{
+  "name": "novicell/premium_tools",
+  "type": "drupal-module",
+  "description": "Premium Tools",
+  "keywords": [
+    "Novicell"
+  ],
+  "license": "GPL-2.0+",
+  "homepage": "https://www.novicell.dk",
+  "minimum-stability": "dev"
+}
