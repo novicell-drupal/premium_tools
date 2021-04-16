@@ -66,7 +66,7 @@ class ImprovedLanguageBlock extends BlockBase implements ContainerFactoryPluginI
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     /** @var LanguageManagerInterface $language_manager */
     $language_manager = $container->get('language_manager');
-    /** @var PathMatcherInterface $language_manager */
+    /** @var PathMatcherInterface $path_matcher */
     $path_matcher = $container->get('path.matcher');
     return new static(
       $configuration,
@@ -109,23 +109,28 @@ class ImprovedLanguageBlock extends BlockBase implements ContainerFactoryPluginI
       }
     }
 
+    \Drupal::logger('language_switcher')->error('Frontpage is not translatable');
     $front_entity = $this->getFrontpageEntity();
-    if (empty($front_entity) || !$front_entity instanceof TranslatableInterface) {
+    if (empty($front_entity)) {
+      \Drupal::logger('language_switcher')->error('Could not find any frontpage');
+      return ['#markup' => ''];
+    }
+    if (!$front_entity instanceof TranslatableInterface) {
+      \Drupal::logger('language_switcher')->error('Frontpage is not translatable');
       return ['#markup' => ''];
     }
     foreach ($links->links as $langcode => $link){
       // Remove link if no translation was created for the entity.
-      if (!$entity->getTranslationStatus($langcode)) {
+      if (!$front_entity->getTranslationStatus($langcode)) {
         unset($links->links[$langcode]);
         continue;
       }
       // Remove link, if user doesn't have access to the unpublished entity.
-      $current_user = \Drupal::currentUser();
-      if (!$entity->getTranslation($langcode)->access('view', $current_user->getAccount())) {
+      if (!$front_entity->getTranslation($langcode)->access('view')) {
         unset($links->links[$langcode]);
         continue;
       }
-      $links->links[$langcode] = $front_entity->getTranslation($langcode)->toUrl();
+      $links->links[$langcode]['url'] = $front_entity->getTranslation($langcode)->toUrl();
     }
 
     // TODO Improve upon this to make v2
