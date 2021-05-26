@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_cdn_video
+    - media.type.cdn_video
+id: media.cdn_video.field_media_cdn_video
+field_name: field_media_cdn_video
+entity_type: media
+bundle: cdn_video
+label: 'CDN Video URL'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,31 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.cdn_video.field_media_category
+    - field.field.media.cdn_video.field_media_cdn_video
+    - field.field.media.cdn_video.field_media_image
+    - media.type.cdn_video
+  module:
+    - premium_cdn_video
+id: media.cdn_video.default
+targetEntityType: media
+bundle: cdn_video
+mode: default
+content:
+  field_media_cdn_video:
+    type: cdn_video_formatter
+    weight: 0
+    region: content
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_media_category: true
+  field_media_image: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

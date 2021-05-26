@@ -1,0 +1,9 @@
+name: Premium CDN Video
+description: Provides a media source and type for CDN video
+type: module
+core_version_requirement: ^8 || ^9
+version: '1.0'
+package: Drupal Premium
+
+interface translation project: premium_cdn_video
+interface translation server pattern: modules/contrib/premium_cdn_video/translations/%language.po
