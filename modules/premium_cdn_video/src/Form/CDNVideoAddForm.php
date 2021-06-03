@@ -25,10 +25,11 @@ class CDNVideoAddForm extends AddFormBase {
     ];
 
     $form['container']['url'] = [
-      '#type' => 'textfield',
+      '#type' => 'url',
       '#title' => $this->t('Add @type via URL', [
         '@type' => 'CDN Video',
       ]),
+      '#description' => "",
       '#required' => TRUE,
       '#attributes' => [
         'placeholder' => 'https://',
@@ -68,9 +69,6 @@ class CDNVideoAddForm extends AddFormBase {
    *   The current form state.
    */
   public function validateUrl(array &$form, FormStateInterface $form_state) {
-    $url = $form_state->getValue('url');
-    if ($url) {
-    }
   }
 
   /**
