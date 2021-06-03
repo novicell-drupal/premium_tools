@@ -1,0 +1,40 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.media_library
+    - field.field.media.cdn_video.field_media_category
+    - field.field.media.cdn_video.field_media_cdn_video
+    - field.field.media.cdn_video.field_media_image
+    - media.type.cdn_video
+id: media.cdn_video.media_library
+targetEntityType: media
+bundle: cdn_video
+mode: media_library
+content:
+  field_media_category:
+    weight: 1
+    settings:
+      match_operator: CONTAINS
+      size: 60
+      placeholder: ''
+      match_limit: 10
+    third_party_settings: {  }
+    type: entity_reference_autocomplete_tags
+    region: content
+  field_media_cdn_video:
+    weight: 0
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+hidden:
+  created: true
+  field_media_image: true
+  langcode: true
+  name: true
+  path: true
+  status: true
+  uid: true

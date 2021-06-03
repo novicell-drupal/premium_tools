@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\premium_cdn_video\Form\CDNVideoAddForm;
+
 /**
  * Implements hook_locale_translation_projects_alter().
  */
@@ -7,4 +9,13 @@ function premium_cdn_video_locale_translation_projects_alter(&$projects) {
   $module_handler = \Drupal::service('module_handler');
   $path = $module_handler->getModule('premium_cdn_video')->getPath();
   $projects['premium_cdn_video']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
+}
+
+/**
+ * Implements hook_media_source_info_alter().
+ */
+function premium_cdn_video_media_source_info_alter(array &$sources) {
+  if (empty($sources['cdn_video']['forms']['media_library_add'])) {
+    $sources['cdn_video']['forms']['media_library_add'] = CDNVideoAddForm::class;
+  }
 }

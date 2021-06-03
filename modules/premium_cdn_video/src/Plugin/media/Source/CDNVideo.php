@@ -7,14 +7,14 @@ use Drupal\media\MediaInterface;
 use Drupal\media\MediaTypeInterface;
 
 /**
- * Provides a media source plugin for DDS Media CDN Video resources.
+ * Provides a media source plugin for Media CDN Video resources.
  **
  * @MediaSource(
  *   id = "cdn_video",
  *   label = @Translation("CDN Video file"),
  *   description = @Translation("Use external video source files for reusable media."),
  *   allowed_field_types = {"string"},
- *   default_thumbnail_filename = "no-thumbnail.png"
+ *   default_thumbnail_filename = "video.png"
  * )
  */
 class CDNVideo extends MediaSourceBase {
@@ -41,13 +41,13 @@ class CDNVideo extends MediaSourceBase {
       case 'thumbnail_uri':
         if($media->hasField('field_media_image') && !$media->get('field_media_image')->isEmpty()) {
           /** @var \Drupal\file\FileInterface $file */
-          $file = $media->get('field_media_image')->entity;
+          $file = $media->get('field_media_image')->getEntity();
           if ($file) {
             $uri = $file->getFileUri();
             return $uri;
           }
         }
-        break;
+        return NULL;
 
       case 'url':
         return $media->get($this->configuration['source_field'])->value;
