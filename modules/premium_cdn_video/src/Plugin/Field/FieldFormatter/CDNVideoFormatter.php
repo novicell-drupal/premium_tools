@@ -25,7 +25,22 @@ class CDNVideoFormatter extends FormatterBase {
 
     foreach ($items as $delta => $item) {
       $elements[$delta] = [
-        '#markup' => '<video width="560" height="315" autoplay controls><source src="' . $item->value . '" type="video/mp4"></video>',
+        '#type' => 'html_tag',
+        '#tag' => 'video',
+        '#attributes' => [
+          'width' => '560',
+          'height' => '315',
+          'autoplay' => '',
+          'controls' => '',
+        ],
+        'source' => [
+          '#type' => 'html_tag',
+          '#tag' => 'source',
+          '#attributes' => [
+            'src' => $item->value,
+            'type' => 'video/mp4',
+          ],
+        ]
       ];
     }
 
