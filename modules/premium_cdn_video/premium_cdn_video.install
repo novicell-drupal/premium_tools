@@ -17,3 +17,14 @@ function premium_cdn_video_update_8001() {
   $config_storage->write('core.entity_view_display.media.cdn_video.hero', $config_source->read('core.entity_view_display.media.cdn_video.hero'));
 
 }
+
+function premium_cdn_video_update_8002() {
+
+  $config_path = drupal_get_path('module', 'premium_cdn_video') . '/config/install';
+  $config_source = new \Drupal\Core\Config\FileStorage($config_path);
+
+  /** @var \Drupal\Core\Config\CachedStorage $config_storage */
+  $config_storage = \Drupal::service('config.storage');
+  $config_storage->write('core.entity_view_display.media.cdn_video.full', $config_source->read('core.entity_view_display.media.cdn_video.full'));
+
+}
