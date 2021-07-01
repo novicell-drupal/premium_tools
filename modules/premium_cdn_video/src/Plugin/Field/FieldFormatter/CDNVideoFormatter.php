@@ -30,7 +30,6 @@ class CDNVideoFormatter extends FormatterBase {
         '#attributes' => [
           'width' => '560',
           'height' => '315',
-          'autoplay' => '',
           'controls' => '',
         ],
         'source' => [
