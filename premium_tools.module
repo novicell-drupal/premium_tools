@@ -1,16 +1,6 @@
 <?php
 
-use Drupal\Component\Utility\Html;
-use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\Core\Render\Element;
-use Drupal\Core\Render\Renderer;
-use Drupal\Core\Routing\RouteMatchInterface;
-use Drupal\Core\Template\Attribute;
-use Drupal\atoms\Atom;
-use Drupal\atoms\AtomsViewBuilder;
-use Drupal\atoms\AtomsBuilder;
-use Drupal\atoms\AtomsManager;
-use Drupal\atoms\ViewableAtom;
+use Drupal\Core\Url;
 
 /**
  * Implements hook_locale_translation_projects_alter().
@@ -18,7 +8,7 @@ use Drupal\atoms\ViewableAtom;
 function premium_tools_locale_translation_projects_alter(&$projects) {
   $module_handler = \Drupal::service('module_handler');
   $path = $module_handler->getModule('premium_tools')->getPath();
-  $projects['premium_tools']['info']['interface translation server pattern'] = $path.'/translations/%language.po';
+  $projects['premium_tools']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
 }
 
 /**
@@ -42,7 +32,23 @@ function premium_tools_theme($existing, $type, $theme, $path) {
         'url' => NULL,
         'target_blank' => FALSE,
       ],
-    ]
+    ],
   ];
 
+}
+
+/**
+ * Preprocess file_link template to add target attribute to link
+ *
+ * @param array $variables
+ */
+function premium_tools_preprocess_file_link(&$variables) {
+  if (isset($variables['attributes']['target'])) {
+    /** @var Url $url */
+    $url = $variables['link']['#url'];
+    $attributes = $url->getOption('attributes');
+    $attributes['target'] = $variables['attributes']['target'];
+    $url->setOption('attributes', $attributes);
+    unset($variables['attributes']['target']);
+  }
 }

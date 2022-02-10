@@ -35,3 +35,6 @@ msgstr "Åben i et nyt vindue"
 
 msgid "Enter one value per line in the format key|label."
 msgstr "Indtast én værdi per linje i formatet nøgle|etiket."
+
+msgid "Generic file in new tab"
+msgstr "Generisk fil i en ny fane"
