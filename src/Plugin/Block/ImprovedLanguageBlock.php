@@ -177,6 +177,13 @@ class ImprovedLanguageBlock extends BlockBase implements ContainerFactoryPluginI
 
     // Get frontpage from config
     $front_uri = $config->get('page.front');
+    if (empty($front_uri)) {
+      \Drupal::logger('language_switcher')
+        ->warning(
+          'Frontpage is currently not set'
+        );
+      return NULL;
+    }
     // Assume it's internal and get route params.
     $url = Url::fromUri("internal:" . $front_uri);
     if ($url->isExternal()) {
@@ -195,7 +202,7 @@ class ImprovedLanguageBlock extends BlockBase implements ContainerFactoryPluginI
         ->load($params[$frontpage_type]);
     } catch (\Throwable $e) {
       /** @var \Psr\Log\LoggerInterface $logger */
-      \Drupal::logger('content_hierarchy')
+      \Drupal::logger('language_switcher')
         ->error(
           'An error occured while trying to get the frontpage entity: %s',
           ['%s' => $e->getMessage()]
