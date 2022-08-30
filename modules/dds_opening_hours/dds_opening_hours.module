@@ -1,0 +1,83 @@
+<?php
+
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Datetime\DrupalDateTime;
+
+/**
+ * Implements hook_locale_translation_projects_alter().
+ */
+function dds_opening_hours_locale_translation_projects_alter(&$projects) {
+  $module_handler = \Drupal::service('module_handler');
+  $path = $module_handler->getModule('dds_opening_hours')->getPath();
+  $projects['dds_opening_hours']['info']['interface translation server pattern']
+    = $path . '/translations/%language.po';
+}
+
+/**
+ * Implement hook_theme
+ * @param $existing
+ * @param $type
+ * @param $theme
+ * @param $path
+ * @return array
+ */
+function dds_opening_hours_theme($existing, $type, $theme, $path) {
+  return array(
+    'opening_hours_week' => array(
+      'variables' => array(
+        'schedule' => NULL,
+        'date' => 'now'
+      )
+    )
+  );
+}
+
+/**
+ * Implements hook_cron().
+ */
+function dds_opening_hours_cron() {
+  $keyValue = Drupal::keyValue('dds_opening_hours');
+  if ($keyValue->get('date') != date('Y-m-d')) {
+    Cache::invalidateTags(['opening_hours']);
+    $keyValue->set('date', date('Y-m-d'));
+  }
+}
+
+function template_preprocess_opening_hours_week(&$variables) {
+  /** @var \Drupal\dds_opening_hours\OpeningHours $opening_hours */
+  $opening_hours = \Drupal::service('opening_hours');
+  /** @var \Drupal\dds_opening_hours\OpeningHoursStorage $storage */
+  $storage = \Drupal::service('opening_hours.storage');
+  $id = $variables['schedule'];
+  $date = $variables['date'];
+  if (!empty($variables['schedule'])) {
+    $variables['#cache']['tags'][] = 'opening_hours';
+    if ($id === -1 || $id === '-1') {
+      $variables['#cache']['tags'][] = 'opening_hours:' . $storage->getDefaultSchedule();
+    } else {
+      $variables['#cache']['tags'][] = 'opening_hours:' . $id;
+    }
+    $variables['schedule'] = $storage->load(intval($variables['schedule']));
+    $timestamp = strtotime('monday this week', strtotime($date));
+    $dateTime = new DrupalDateTime('@' . $timestamp);
+    $dateInterval = new \DateInterval('P1D');
+    $variables['days'] = [];
+    foreach ($opening_hours->getWeekdays() as $weekday => $title) {
+      $day = $opening_hours->getDate($id, $dateTime->getTimestamp());
+      $variables['days'][$weekday] = [
+        'weekday' => [
+          '#markup' => $title
+        ],
+        'time' => [
+          '#markup' => $opening_hours->formatOpeningHours(
+            $day['active'],
+            $day['open'],
+            $day['close'],
+            $day['comment']
+          )
+        ]
+      ];
+      $dateTime->add($dateInterval);
+    }
+  }
+}

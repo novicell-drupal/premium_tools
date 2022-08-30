@@ -1,0 +1,8 @@
+services:
+  opening_hours:
+    class: Drupal\dds_opening_hours\OpeningHours
+    arguments: ['@opening_hours.storage', '@date.formatter']
+
+  opening_hours.storage:
+    class: Drupal\dds_opening_hours\OpeningHoursStorage
+    arguments: ['@database', '@logger.factory']

@@ -1,0 +1,81 @@
+opening_hours.schedules:
+  path: '/admin/config/structure/opening_hours'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\SchedulesForm'
+    _title: 'Opening hours schedules'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.add:
+  path: '/admin/config/structure/opening_hours/add'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\AddScheduleForm'
+    _title: 'Add schedule'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.edit:
+  path: '/admin/config/structure/opening_hours/edit/{id}'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\EditScheduleForm'
+    _title: 'Edit schedule'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.preview:
+  path: '/admin/config/structure/opening_hours/preview/{id}/{date}'
+  defaults:
+    _controller: '\Drupal\dds_opening_hours\Controller\OpeningHoursController::preview'
+    _title: 'Preview schedule'
+    date: 'monday this week'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.clone:
+  path: '/admin/config/structure/opening_hours/clone/{id}'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\CloneScheduleForm'
+    _title: 'Clone schedule'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.default:
+  path: '/admin/config/structure/opening_hours/default/{id}'
+  defaults:
+    _controller: '\Drupal\dds_opening_hours\Controller\OpeningHoursController::makeDefault'
+    _title: 'Preview schedule'
+    date: 'monday this week'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.schedule.delete:
+  path: '/admin/config/structure/opening_hours/delete/{id}'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\DeleteScheduleForm'
+    _title: 'Edit schedule'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.exception.add:
+  path: '/admin/config/structure/opening_hours/{id}/add'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\EditExceptionForm'
+    _title: 'Edit exception'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.exception.edit:
+  path: '/admin/config/structure/opening_hours/{id}/{date}'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\EditExceptionForm'
+    _title: 'Edit exception'
+  requirements:
+    _permission: 'administer opening hours schedules'
+
+opening_hours.exception.delete:
+  path: '/admin/config/structure/opening_hours/{id}/delete/{date}'
+  defaults:
+    _form: '\Drupal\dds_opening_hours\Form\DeleteExceptionForm'
+    _title: 'Delete exception'
+  requirements:
+    _permission: 'administer opening hours schedules'

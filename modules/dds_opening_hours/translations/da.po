@@ -1,0 +1,127 @@
+# Danish translation of DDS Opening Hours (all releases)
+# Copyright (c) 2020 Novicell
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DDS Opening Hours (all releases)\n"
+"POT-Creation-Date: 2020-01-25 11:59+0000\n"
+"PO-Revision-Date: 2020-01-25 13:08+0100\n"
+"Language-Team: Danish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Last-Translator: \n"
+"Language: da\n"
+"X-Generator: Poedit 1.8.11\n"
+
+msgid "DDS Opening Hours"
+msgstr "DDS Åbningstider"
+
+msgid "Opening hours"
+msgstr "Åbningstider"
+
+msgid "Opening hours schedule"
+msgstr "Åbningstidsplan"
+
+msgid "Opening hours schedule ID"
+msgstr "Åbningstidsplans ID"
+
+msgid "Opening hours schedules"
+msgstr "Åbningstidsplaner"
+
+msgid "Create and manage Opening Hours schedules."
+msgstr "Opret og administrér åbningstidsplaner."
+
+msgid "Name of the schedule"
+msgstr "Navnet på tidsplanen"
+
+msgid "Name of the new schedule"
+msgstr "Navnet på den nye tidsplan"
+
+msgid "Add schedule"
+msgstr "Tilføj tidsplan"
+
+msgid "Edit schedule"
+msgstr "Redigér tidsplan"
+
+msgid "Delete schedule"
+msgstr "Slet tidsplan"
+
+msgid "Clone schedule"
+msgstr "Klon tidsplan"
+
+msgid "Schedule exceptions"
+msgstr "Tidsplan undtagelser"
+
+msgid "Add exception"
+msgstr "Tilføj undtagelse"
+
+msgid "Edit exception"
+msgstr "Redigér undtagelse"
+
+msgid "Delete exception"
+msgstr "Slet undtagelse"
+
+msgid "There are currently no exceptions to the schedule."
+msgstr "Der er i øjeblikket ingen undtagelser til tidsplanen."
+
+msgid "These are the opening hours for every day of the week, unless there is exception on that date."
+msgstr "Dette er åbningstiderne for hver dag i ugen, medmindre der er en undtagelse på den dato."
+
+msgid "This is a list of dates where the default opening hours of that weekday must be overwritten with another set of opening hours."
+msgstr "Dette er en liste af datoer hvor standard åbningstiderne for den ugedag skal overskrives med et andet sæt åbningstider."
+
+msgid "Open for business"
+msgstr "Holder åben"
+
+msgid "Opens"
+msgstr "Åbner"
+
+msgid "Open today @time"
+msgstr "Åbent i dag @time"
+
+msgid "Closes"
+msgstr "Lukker"
+
+msgid "Date at which the exception occurs."
+msgstr "Dato hvor undtagelsen finder sted."
+
+msgid "Are you sure you want to delete the exception on %date from the %schedule schedule?"
+msgstr "Er du sikker på at du vil slette undtagelsen på %date fra %schedule tidsplanen?"
+
+msgid "The exception on %date has been deleted."
+msgstr "Undtagelsen på %date er blevet slettet."
+
+msgid "Are you sure you want to delete the %schedule schedule?"
+msgstr "Er du sikker på at du vil slette %schedule tidsplanen?"
+
+msgid "The schedule %schedule has been deleted."
+msgstr "%schedule tidsplanen er blevet slettet."
+
+msgid "There are currently no schedules."
+msgstr "Der er i øjeblikket ingen tidsplaner."
+
+msgid "The schedule %schedule has been saved."
+msgstr "%schedule tidsplanen er blevet gemt."
+
+msgid "Preview schedule"
+msgstr "Preview tidsplan"
+
+msgid "Previous week"
+msgstr "Forrige uge"
+
+msgid "Next week"
+msgstr "Næste uge"
+
+msgid "Next week"
+msgstr "Næste uge"
+
+msgid "Attach an opening hours schedule relevant to the entity."
+msgstr "Tilføj en Åbningstidsplan der er relevant til entiteten."
+
+msgid "Administer opening hours schedules"
+msgstr "Administrér åbningstidsplaner"
+
+msgid "Allow to create and edit opening hours schedules and exceptions"
+msgstr "Tillad at oprette og redigér åbningstidsplaner og undtagelser"

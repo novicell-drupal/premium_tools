@@ -1,0 +1,5 @@
+opening_hours.schedule.add:
+  route_name: 'opening_hours.schedule.add'
+  title: 'Add schedule'
+  appears_on:
+    - opening_hours.schedules

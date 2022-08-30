@@ -1,0 +1,7 @@
+langcode: en
+status: true
+dependencies: {  }
+id: opening_hours
+label: Opening Hours
+locked: false
+pattern: 'l, F j, Y'

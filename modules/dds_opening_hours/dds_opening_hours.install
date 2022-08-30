@@ -1,0 +1,239 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function dds_opening_hours_schema() {
+  $schema['opening_hours'] = [
+    'description' => 'Opening Hours data storage.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary serial key',
+        'type' => 'serial',
+        'not null' => TRUE,
+      ],
+      'default' => [
+        'description' => 'Is this the default schedule',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'size' => 'tiny',
+      ],
+      'name' => [
+        'description' => 'Name of the schedule',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'owner' => [
+        'description' => 'User ID owning schedule',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'monday_active' => [
+        'description' => 'Open for business on monday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'monday_open' => [
+        'description' => 'Monday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'monday_close' => [
+        'description' => 'Monday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'tuesday_active' => [
+        'description' => 'Open for business on tuesday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'tuesday_open' => [
+        'description' => 'Tuesday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'tuesday_close' => [
+        'description' => 'Tuesday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'wednesday_active' => [
+        'description' => 'Open for business on wednesday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'wednesday_open' => [
+        'description' => 'Wednesday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'wednesday_close' => [
+        'description' => 'Wednesday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'thursday_active' => [
+        'description' => 'Open for business on thursday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'thursday_open' => [
+        'description' => 'Thursday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'thursday_close' => [
+        'description' => 'Thursday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'friday_active' => [
+        'description' => 'Open for business on friday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'friday_open' => [
+        'description' => 'Friday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'friday_close' => [
+        'description' => 'Friday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'saturday_active' => [
+        'description' => 'Open for business on saturday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'saturday_open' => [
+        'description' => 'Saturday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'saturday_close' => [
+        'description' => 'Saturday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'sunday_active' => [
+        'description' => 'Open for business on sunday',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'sunday_open' => [
+        'description' => 'Sunday opening time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+      'sunday_close' => [
+        'description' => 'Sunday closing time',
+        'type' => 'int',
+        'not null' => FALSE,
+        'default' => 0
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  $schema['opening_hours_exceptions'] = [
+    'description' => 'Global content data storage.',
+    'fields' => [
+      'id' => [
+        'description' => 'Id of the schedule for which the exception belongs.',
+        'type' => 'int',
+        'not null' => TRUE,
+      ],
+      'timestamp' => [
+        'description' => 'The Unix timestamp at which the exception occurs.',
+        'type' => 'int',
+        'not null' => TRUE,
+      ],
+      'active' => [
+        'description' => 'Open for business',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 1,
+        'size' => 'tiny',
+      ],
+      'open' => [
+        'description' => 'Open time',
+        'type' => 'int',
+        'not null' => FALSE,
+      ],
+      'close' => [
+        'description' => 'Close time',
+        'type' => 'int',
+        'not null' => FALSE,
+      ],
+      'comment' => [
+        'description' => 'Comment for the exception',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE
+      ]
+    ],
+    'primary key' => ['id', 'timestamp'],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Add comment field for exceptions
+ */
+function dds_opening_hours_update_8001() {
+  $database = \Drupal::database();
+  $schema = $database->schema();
+  $schema->addField(
+    'opening_hours_exceptions',
+    'comment',
+    [
+      'description' => 'Comment for the exception',
+      'type' => 'varchar',
+      'length' => 255,
+      'not null' => FALSE
+    ]
+  );
+}

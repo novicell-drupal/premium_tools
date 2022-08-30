@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Default theme implementation of a opening hours week view.
+ *
+ * Available variables:
+ * - days: Array of the days in the week with a weekday and time value.
+ *
+ * @see template_preprocess()
+ * @see template_preprocess_responsive_background()
+ *
+ * @ingroup themeable
+ */
+#}
+<table {{ attributes }}>
+  {% for day in days %}
+    <tr>
+      <td>
+        {{ day.weekday }}
+      </td>
+      <td>
+        {{ day.time }}
+      </td>
+    </tr>
+  {% endfor %}
+</table>

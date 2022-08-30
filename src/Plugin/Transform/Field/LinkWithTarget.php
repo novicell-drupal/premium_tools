@@ -20,7 +20,7 @@ use Drupal\transform_api\FieldTransformBase;
  */
 class LinkWithTarget extends FieldTransformBase {
 
-  public function transformMultiple(FieldItemListInterface $items, $langcode): array {
+  public function transformElements(FieldItemListInterface $items, $langcode): array {
     $values = [];
     /** @var FieldItemInterface $item */
     foreach ($items as $delta => $item) {
@@ -43,5 +43,4 @@ class LinkWithTarget extends FieldTransformBase {
     }
     return $values;
   }
-
 }
