@@ -11,14 +11,13 @@ use Drupal\transform_api\FieldTransformBase;
 /**
  * @FieldTransform(
  *  id = "link_with_target",
- *  title = "Link with target",
- *  description = "A link with a target",
- *  types = {
+ *  label = @Translation("Link with target"),
+ *  field_types = {
  *    "link_with_target"
  *  }
  * )
  */
-class LinkWithTarget extends FieldTransformBase {
+class LinkWithTargetTransform extends FieldTransformBase {
 
   public function transformElements(FieldItemListInterface $items, $langcode): array {
     $values = [];
