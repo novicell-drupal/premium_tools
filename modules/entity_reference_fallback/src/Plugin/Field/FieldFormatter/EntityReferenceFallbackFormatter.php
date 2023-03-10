@@ -4,7 +4,9 @@ namespace Drupal\entity_reference_fallback\Plugin\Field\FieldFormatter;
 
 use Drupal\atoms\Atom;
 use Drupal\atoms\AtomsStorage;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Field\EntityReferenceFieldItemListInterface;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\Plugin\Field\FieldFormatter\EntityReferenceEntityFormatter;
 use Drupal\Core\Form\FormStateInterface;
 
@@ -88,5 +90,22 @@ class EntityReferenceFallbackFormatter extends EntityReferenceEntityFormatter {
     return $entities;
   }
 
+
+  /**
+   * {@inheritdoc}
+   */
+  public function viewElements(FieldItemListInterface $items, $langcode) {
+    $elements = parent::viewElements($items, $langcode);
+    $machine_name = $this->getSetting('atom');
+    if (!empty($machine_name)) {
+      $atom = Atom::load($machine_name);
+      if (!empty($atom)) {
+        $cacheability = CacheableMetadata::createFromRenderArray($elements);
+        $cacheability->addCacheableDependency($atom);
+        $cacheability->applyTo($elements);
+      }
+    }
+    return $elements;
+  }
 
 }
