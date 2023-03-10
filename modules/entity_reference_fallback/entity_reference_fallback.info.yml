@@ -1,0 +1,10 @@
+name: Entity Reference Fallback
+description: Includes an entity reference field with an Atom fallback.
+type: module
+core_version_requirement: ^9 || ^10
+version: '1.0'
+package: Drupal Premium
+
+dependencies:
+  - drupal:field
+  - atoms:atoms
