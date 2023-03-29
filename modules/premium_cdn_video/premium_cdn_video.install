@@ -1,11 +1,15 @@
 <?php
 
+use Drupal\Core\Extension\ExtensionPathResolver;
+
 /**
  * Update view modes
  */
 function premium_cdn_video_update_8001() {
 
-  $config_path = drupal_get_path('module', 'premium_cdn_video') . '/config/install';
+  /** @var ExtensionPathResolver $pathResolver */
+  $pathResolver = \Drupal::service('extension.path.resolver');
+  $config_path = $pathResolver->getPath('module', 'premium_cdn_video') . '/config/install';
   $config_source = new \Drupal\Core\Config\FileStorage($config_path);
 
   /** @var \Drupal\Core\Config\CachedStorage $config_storage */
@@ -20,7 +24,9 @@ function premium_cdn_video_update_8001() {
 
 function premium_cdn_video_update_8002() {
 
-  $config_path = drupal_get_path('module', 'premium_cdn_video') . '/config/install';
+  /** @var ExtensionPathResolver $pathResolver */
+  $pathResolver = \Drupal::service('extension.path.resolver');
+  $config_path = $pathResolver->getPath('module', 'premium_cdn_video') . '/config/install';
   $config_source = new \Drupal\Core\Config\FileStorage($config_path);
 
   /** @var \Drupal\Core\Config\CachedStorage $config_storage */
