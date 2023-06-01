@@ -74,10 +74,11 @@ class EntityReferenceFallbackTransform extends EntityTransform {
     $elements = parent::transformElements($items, $langcode);
     if (empty($elements)) {
       $machine_name = $this->getSetting('atom');
+      $transform_mode = $this->getSetting('transform_mode');
       if (!empty($machine_name)) {
         $atom = Atom::load($machine_name);
         if (!empty($atom)) {
-          $elements = \Drupal\transform_api\Transform\EntityTransform::createFromMultipleEntities($atom->view()->toValue())->transform();
+          $elements = \Drupal\transform_api\Transform\EntityTransform::createFromMultipleEntities($atom->view()->toValue(), $transform_mode)->transform();
           $cacheability = CacheableMetadata::createFromRenderArray($elements);
           $cacheability->addCacheableDependency($atom);
           $cacheability->applyTo($elements);
