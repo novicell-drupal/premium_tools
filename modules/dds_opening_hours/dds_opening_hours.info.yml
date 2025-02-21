@@ -3,7 +3,7 @@ description: Drupal Design Suite opening hours.
 package: Drupal Design Suite
 type: module
 version: "1.0"
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^10
 
 dependencies:
   - core:user

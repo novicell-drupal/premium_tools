@@ -1,7 +1,7 @@
 name: Entity Reference Fallback
 description: Includes an entity reference field with an Atom fallback.
 type: module
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^10
 version: '1.0'
 package: Drupal Premium
 

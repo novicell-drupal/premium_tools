@@ -1,7 +1,7 @@
 name: Premium CDN Video
 description: Provides a media source and type for CDN video
 type: module
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^10
 version: '1.0'
 package: Drupal Premium
 
