@@ -1,0 +1,13 @@
+layout_hero_section:
+  label: 'Hero'
+  path: layouts/hero_section
+  template: layout--hero-section
+  library: premium_layout_builder_restrictions/hero_section
+  class: '\Drupal\premium_layout_builder_restrictions\Plugin\Layout\HeroLayout'
+  category: 'Columns: 1'
+  default_region: content
+  icon_map:
+    - [content]
+  regions:
+    content:
+      label: Content
