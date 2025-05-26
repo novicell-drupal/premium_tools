@@ -60,7 +60,7 @@ class SingularBlockRegionFormAlter extends FormAlterBase {
       $layout_form['layouts'][$plugin_id] = [
         '#type' => 'checkboxes',
         '#title' => $definition->getLabel(),
-        '#default_value' => $singular_regions[$plugin_id],
+        '#default_value' => $singular_regions[$plugin_id] ?? [],
         '#options' => $options,
       ];
     }
