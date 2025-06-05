@@ -67,7 +67,7 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
       $this->getPluginDefinition()->getTemplate()
     ];
     if (!$this->configuration['hide_breadcrumbs']) {
-      //$build['breadcrumbs'] = $this->buildBreadcrumbs();
+      $build['breadcrumbs'] = $this->buildBreadcrumbs();
     }
     return $build;
   }
@@ -96,14 +96,14 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
         ];
       }
     }
-    /*$build['breadcrumb_json_data'] = [
+    $build['breadcrumb_json_data'] = [
       '#type' => 'html_tag',
       '#tag' => 'script',
       '#attributes' => [
         'type' => 'application/ld+json',
       ],
       '#value' => json_encode($breadcrumb_json_data),
-    ];*/
+    ];
 
     return $build;
   }
