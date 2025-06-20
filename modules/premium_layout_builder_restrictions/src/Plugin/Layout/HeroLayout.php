@@ -1,15 +1,45 @@
 <?php
 namespace Drupal\premium_layout_builder_restrictions\Plugin\Layout;
 
+use Drupal\Component\Plugin\Exception\ContextException;
 use Drupal\Core\Breadcrumb\BreadcrumbBuilderInterface;
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Plugin\Context\ContextRepositoryInterface;
+use Drupal\Core\Routing\RouteMatch;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Routing\Router;
 use Drupal\premium_core\Plugin\Layout\BaseLayout;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Routing\Route;
 
+/**
+ * A layout for page headers.
+ *
+ * @Layout(
+ *   id = "layout_hero_section",
+ *   label = @Translation("Hero"),
+ *   category = @Translation("Columns: 1"),
+ *   path = "layouts/hero_section",
+ *   template = "layout--hero-section",
+ *   default_region = "content",
+ *   icon_map = {
+ *     {
+ *       "content",
+ *     }
+ *   },
+ *   regions = {
+ *     "content" = {
+ *       "label" = @Translation("Content"),
+ *     }
+ *   },
+ *   context_definitions = {
+ *     "node" = @ContextDefinition("entity:node", label = @Translation("Node"))
+ *   }
+ * )
+ */
 class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
 
   /**
@@ -20,13 +50,6 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
   protected $breadcrumbManager;
 
   /**
-   * Route match.
-   *
-   * @var \Drupal\Core\Routing\RouteMatchInterface
-   */
-  protected $routeMatch;
-
-  /**
    * Logger.
    *
    * @var \Drupal\Core\Logger\LoggerChannelFactoryInterface
@@ -34,13 +57,21 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
   protected $logger;
 
   /**
+   * The context repository.
+   *
+   * @var \Drupal\Core\Plugin\Context\ContextRepositoryInterface
+   */
+  protected ContextRepositoryInterface $contextRepository;
+
+  /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, BreadcrumbBuilderInterface $breadcrumb_manager, RouteMatchInterface $routeMatch, LoggerChannelFactoryInterface $logger) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, BreadcrumbBuilderInterface $breadcrumb_manager, ContextRepositoryInterface $contextRepository, LoggerChannelFactoryInterface $logger) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->breadcrumbManager = $breadcrumb_manager;
-    $this->routeMatch = $routeMatch;
     $this->logger = $logger;
+    $this->contextRepository = $contextRepository;
+    $this->setDefinedContextValues();
   }
 
   /**
@@ -54,7 +85,38 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     $breadcrumb = $container->get('breadcrumb');
     /** @var \Drupal\Core\Logger\LoggerChannelFactoryInterface $logger */
     $logger = $container->get('logger.factory');
-    return new static($configuration, $plugin_id, $plugin_definition, $breadcrumb, $routeMatch, $logger);
+    /** @var \Drupal\Core\Plugin\Context\ContextRepositoryInterface $contextRepository */
+    $contextRepository = $container->get('context.repository');
+    return new static($configuration, $plugin_id, $plugin_definition, $breadcrumb, $contextRepository, $logger);
+  }
+
+  /**
+   * Set values for the defined contexts of this plugin
+   *
+   */
+  private function setDefinedContextValues() {
+    // fetch the available contexts
+    $available_contexts = $this->contextRepository->getAvailableContexts();
+
+    // ensure that the contexts have data by getting corresponding runtime contexts
+    $available_runtime_contexts = $this->contextRepository->getRuntimeContexts(array_keys($available_contexts));
+    $plugin_context_definitions = $this->getContextDefinitions();
+    foreach ($plugin_context_definitions as $name => $plugin_context_definition) {
+
+      // identify and fetch the matching runtime context, with the plugin's context definition
+      $matches = $this->contextHandler()
+        ->getMatchingContexts($available_runtime_contexts, $plugin_context_definition);
+      $matching_context = reset($matches);
+
+      // set the value to the plugin's context, from runtime context value
+      if ($matching_context) {
+        try {
+          $this->setContextValue($name, $matching_context->getContextValue());
+        } catch (ContextException $e) {
+
+        }
+      }
+    }
   }
 
   /**
@@ -73,17 +135,39 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
   }
 
   /**
+   * Construct a RouteMatch based on the node
+   *
+   * @return RouteMatch|null
+   */
+  protected function getRouteMatch(): ?RouteMatch {
+    try {
+      $entity = $this->getContextValue('node');
+    } catch (ContextException $e) {
+      return NULL;
+    }
+    if ($entity instanceof ContentEntityInterface) {
+      /** @var Router $router */
+      $router = \Drupal::service('router.no_access_checks');
+      $url = $entity->toUrl();
+      $pathInfo = $router->match($url->toString());
+      return new RouteMatch($pathInfo['_route'], $pathInfo['_route_object'], ['node' => $entity], $url->getRouteParameters());
+    }
+    return NULL;
+  }
+
+  /**
    * @return array
    */
   public function buildBreadcrumbs(): array {
-    $build = $this->breadcrumbManager->build($this->routeMatch)->toRenderable();
+    $routeMatch = $this->getRouteMatch();
+    $build = $this->breadcrumbManager->build($routeMatch)->toRenderable();
 
     $breadcrumb_json_data = [
       '@context' => 'http://schema.org',
       '@type' => 'BreadcrumbList',
       'itemListElement' => [],
     ];
-    $links = $this->breadcrumbManager->build($this->routeMatch)->getLinks();
+    $links = $this->breadcrumbManager->build($routeMatch)->getLinks();
     if (!empty($links)) {
       foreach ($links as $key => $item) {
         $breadcrumb_json_data['itemListElement'] = [
