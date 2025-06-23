@@ -8,6 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Plugin\Context\ContextRepositoryInterface;
+use Drupal\Core\Plugin\Context\EntityContextDefinition;
 use Drupal\Core\Routing\RouteMatch;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Routing\Router;
@@ -34,9 +35,6 @@ use Symfony\Component\Routing\Route;
  *     "content" = {
  *       "label" = @Translation("Content"),
  *     }
- *   },
- *   context_definitions = {
- *     "node" = @ContextDefinition("entity:node", label = @Translation("Node"), required = FALSE)
  *   }
  * )
  */
@@ -140,11 +138,7 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
    * @return RouteMatch|null
    */
   protected function getRouteMatch(): ?RouteMatch {
-    try {
-      $entity = $this->getContextValue('node');
-    } catch (ContextException $e) {
-      return NULL;
-    }
+    $entity = $this->getNode();
     if ($entity instanceof ContentEntityInterface) {
       /** @var Router $router */
       $router = \Drupal::service('router.no_access_checks');
@@ -160,6 +154,9 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
    */
   public function buildBreadcrumbs(): array {
     $routeMatch = $this->getRouteMatch();
+    if (is_null($routeMatch)) {
+      return [];
+    }
     $build = $this->breadcrumbManager->build($routeMatch)->toRenderable();
 
     $breadcrumb_json_data = [
@@ -233,48 +230,18 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     return $configuration;
   }
 
-  /**
-   * Returns an entity parameter from a route match object.
-   *
-   * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
-   *   The route match.
-   *
-   * @return mixed|null
-   *   The entity, or null if it's not an entity route.
-   */
-  protected function getEntityFromRouteMatch(RouteMatchInterface $route_match) {
-    $route = $route_match->getRouteObject();
-    if (!$route) {
-      return NULL;
-    }
+  protected function getNode(): ?ContentEntityInterface {
+    // fetch the available contexts
+    $available_contexts = $this->contextRepository->getAvailableContexts();
 
-    $entity_type_id = $this->getEntityTypeFromRoute($route);
-    if ($entity_type_id) {
-      return $route_match->getParameter($entity_type_id);
-    }
+    // ensure that the contexts have data by getting corresponding runtime contexts
+    $available_runtime_contexts = $this->contextRepository->getRuntimeContexts(array_keys($available_contexts));
 
-    return NULL;
-  }
-
-  /**
-   * Return the entity type id from a route object.
-   *
-   * @param \Symfony\Component\Routing\Route $route
-   *   The route object.
-   *
-   * @return string|null
-   *   The entity type id, null if it doesn't exist.
-   */
-  protected function getEntityTypeFromRoute(Route $route): ?string {
-    if (!empty($route->getOptions()['parameters'])) {
-      foreach ($route->getOptions()['parameters'] as $option) {
-        if (isset($option['type']) && strpos($option['type'], 'entity:') === 0) {
-          return substr($option['type'], strlen('entity:'));
-        }
-      }
-    }
-
-    return NULL;
+    $plugin_context_definition = new EntityContextDefinition('entity:node', t('Node'), FALSE);
+    $matches = $this->contextHandler()
+      ->getMatchingContexts($available_runtime_contexts, $plugin_context_definition);
+    $matching_context = reset($matches);
+    return $matching_context->getContextValue();
   }
 
 }
