@@ -36,7 +36,7 @@ use Symfony\Component\Routing\Route;
  *     }
  *   },
  *   context_definitions = {
- *     "node" = @ContextDefinition("entity:node", label = @Translation("Node"))
+ *     "node" = @ContextDefinition("entity:node", label = @Translation("Node"), required = FALSE)
  *   }
  * )
  */
