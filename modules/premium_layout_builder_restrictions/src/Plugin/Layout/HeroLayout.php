@@ -69,7 +69,6 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     $this->breadcrumbManager = $breadcrumb_manager;
     $this->logger = $logger;
     $this->contextRepository = $contextRepository;
-    $this->setDefinedContextValues();
   }
 
   /**
@@ -86,35 +85,6 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     /** @var \Drupal\Core\Plugin\Context\ContextRepositoryInterface $contextRepository */
     $contextRepository = $container->get('context.repository');
     return new static($configuration, $plugin_id, $plugin_definition, $breadcrumb, $contextRepository, $logger);
-  }
-
-  /**
-   * Set values for the defined contexts of this plugin
-   *
-   */
-  private function setDefinedContextValues() {
-    // fetch the available contexts
-    $available_contexts = $this->contextRepository->getAvailableContexts();
-
-    // ensure that the contexts have data by getting corresponding runtime contexts
-    $available_runtime_contexts = $this->contextRepository->getRuntimeContexts(array_keys($available_contexts));
-    $plugin_context_definitions = $this->getContextDefinitions();
-    foreach ($plugin_context_definitions as $name => $plugin_context_definition) {
-
-      // identify and fetch the matching runtime context, with the plugin's context definition
-      $matches = $this->contextHandler()
-        ->getMatchingContexts($available_runtime_contexts, $plugin_context_definition);
-      $matching_context = reset($matches);
-
-      // set the value to the plugin's context, from runtime context value
-      if ($matching_context) {
-        try {
-          $this->setContextValue($name, $matching_context->getContextValue());
-        } catch (ContextException $e) {
-
-        }
-      }
-    }
   }
 
   /**
@@ -139,12 +109,14 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
    */
   protected function getRouteMatch(): ?RouteMatch {
     $entity = $this->getNode();
+    kint($entity);
     if ($entity instanceof ContentEntityInterface) {
       /** @var Router $router */
       $router = \Drupal::service('router.no_access_checks');
       $url = $entity->toUrl();
       $pathInfo = $router->match($url->toString());
       return new RouteMatch($pathInfo['_route'], $pathInfo['_route_object'], ['node' => $entity], $url->getRouteParameters());
+    } else {
     }
     return NULL;
   }
@@ -155,6 +127,7 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
   public function buildBreadcrumbs(): array {
     $routeMatch = $this->getRouteMatch();
     if (is_null($routeMatch)) {
+      dpm($routeMatch);
       return [];
     }
     $build = $this->breadcrumbManager->build($routeMatch)->toRenderable();
@@ -241,6 +214,9 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     $matches = $this->contextHandler()
       ->getMatchingContexts($available_runtime_contexts, $plugin_context_definition);
     $matching_context = reset($matches);
+    if (!$matching_context->getContextValue() instanceof ContentEntityInterface) {
+      dpm($available_runtime_contexts);
+    }
     return $matching_context->getContextValue();
   }
 
