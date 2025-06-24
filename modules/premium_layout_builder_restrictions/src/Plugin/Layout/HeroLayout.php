@@ -12,6 +12,7 @@ use Drupal\Core\Plugin\Context\EntityContextDefinition;
 use Drupal\Core\Routing\RouteMatch;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Routing\Router;
+use Drupal\layout_builder\SectionStorageInterface;
 use Drupal\premium_core\Plugin\Layout\BaseLayout;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Routing\Route;
@@ -108,15 +109,13 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
    * @return RouteMatch|null
    */
   protected function getRouteMatch(): ?RouteMatch {
-    $entity = $this->getNode();
-    kint($entity);
+    $entity = $this->getEntity();
     if ($entity instanceof ContentEntityInterface) {
       /** @var Router $router */
       $router = \Drupal::service('router.no_access_checks');
       $url = $entity->toUrl();
       $pathInfo = $router->match($url->toString());
       return new RouteMatch($pathInfo['_route'], $pathInfo['_route_object'], ['node' => $entity], $url->getRouteParameters());
-    } else {
     }
     return NULL;
   }
@@ -127,7 +126,6 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
   public function buildBreadcrumbs(): array {
     $routeMatch = $this->getRouteMatch();
     if (is_null($routeMatch)) {
-      dpm($routeMatch);
       return [];
     }
     $build = $this->breadcrumbManager->build($routeMatch)->toRenderable();
@@ -203,7 +201,7 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     return $configuration;
   }
 
-  protected function getNode(): ?ContentEntityInterface {
+  protected function getEntity(): ?ContentEntityInterface {
     // fetch the available contexts
     $available_contexts = $this->contextRepository->getAvailableContexts();
 
@@ -214,8 +212,17 @@ class HeroLayout extends BaseLayout implements ContainerFactoryPluginInterface {
     $matches = $this->contextHandler()
       ->getMatchingContexts($available_runtime_contexts, $plugin_context_definition);
     $matching_context = reset($matches);
-    if (!$matching_context->getContextValue() instanceof ContentEntityInterface) {
-      dpm($available_runtime_contexts);
+    if (is_null($matching_context->getContextValue())) {
+      /** @var SectionStorageInterface $section_storage */
+      $section_storage = \Drupal::routeMatch()->getParameter('section_storage');
+      if (is_null($section_storage)) {
+        return NULL;
+      }
+      try {
+        return $section_storage->getContextValue('entity');
+      } catch (ContextException $e) {
+        return NULL;
+      }
     }
     return $matching_context->getContextValue();
   }
