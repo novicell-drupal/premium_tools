@@ -1,0 +1,3 @@
+services:
+  menu.premium_tree_manipulators:
+    class: Drupal\premium_tools\PremiumMenuLinkTreeManipulators
