@@ -2,7 +2,7 @@ name: Premium Tools
 description: Generic tools, plugins and code to help ease of developing Drupal sites.
 type: module
 core_version_requirement: ^9 || ^10 || ^11
-version: '1.0'
+version: '1.4'
 package: Drupal Premium
 
 interface translation project: premium_tools

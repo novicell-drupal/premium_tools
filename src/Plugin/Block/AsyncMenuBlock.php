@@ -23,7 +23,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[Block(
   id: "async_menu_block",
   admin_label: new TranslatableMarkup("Menu"),
-  category: new TranslatableMarkup("Menus"),
+  category: new TranslatableMarkup("Async menus"),
   deriver: SystemMenuBlockDeriver::class,
   forms: [
     'settings_tray' => SystemMenuOffCanvasForm::class,
