@@ -23,17 +23,22 @@ class LinkWithTargetFormatter extends LinkSeparateFormatter {
    * {@inheritdoc}
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
-
     $elements = parent::viewElements($items, $langcode);
-    $values = $items->getValue();
-
-    foreach ($elements as $delta => $entity) {
+  
+    $entity = $items->getEntity();
+  
+    foreach ($items as $delta => $item) {
+      if (!isset($elements[$delta])) {
+        continue;
+      }
+  
       $elements[$delta]['#theme'] = 'link_with_target';
-      $elements[$delta]['#target_blank'] = $values[$delta]['target_blank'] == 1;
+      $elements[$delta]['#target_blank'] = (bool) $item->target_blank;
+      $elements[$delta]['#cache']['tags'] = $entity->getCacheTags();  
+      $elements[$delta]['#cache']['contexts'][] = 'languages';
     }
-
+  
     return $elements;
-
   }
 
   /**
