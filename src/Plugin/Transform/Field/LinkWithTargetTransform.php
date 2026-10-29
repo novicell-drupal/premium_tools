@@ -7,6 +7,7 @@ use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Url;
 use Drupal\transform_api\Annotation\FieldTransform;
 use Drupal\transform_api\FieldTransformBase;
+use Symfony\Component\Routing\Exception\RouteNotFoundException;
 
 /**
  * @FieldTransform(
@@ -29,8 +30,15 @@ class LinkWithTargetTransform extends FieldTransformBase {
           $link['title'] = $item->getValue()['title'];
         }
         if (!empty($item->getValue()['uri'])) {
-          $url = Url::fromUri($item->getValue()['uri']);
-          $link['url'] = $url->toString();
+          try {
+            $url = Url::fromUri($item->getValue()['uri']);
+            $link['url'] = $url->toString();
+          }
+          catch (\InvalidArgumentException | RouteNotFoundException $e) {
+            // Legacy content can contain invalid URIs or unroutable links.
+            // Omit the link so one invalid value cannot break the response.
+            continue;
+          }
         }
         if (!empty($item->getValue()['target_blank'])) {
           $link['target'] = '_blank';

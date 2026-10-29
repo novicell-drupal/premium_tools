@@ -17,7 +17,13 @@ use Drupal\Core\TypedData\DataDefinition;
  *   label = @Translation("Link with target"),
  *   description = @Translation("Link field with the option to define a target value."),
  *   default_widget = "link_with_target",
- *   default_formatter = "link_with_target"
+ *   default_formatter = "link_with_target",
+ *   constraints = {
+ *     "LinkType" = {},
+ *     "LinkAccess" = {},
+ *     "LinkExternalProtocols" = {},
+ *     "LinkNotExistingInternal" = {}
+ *   }
  * )
  */
 class LinkWithTarget extends LinkItem {

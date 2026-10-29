@@ -7,6 +7,29 @@ The module has no special installation steps. This document will explain what fe
 * Each developer who adds code to this module is responsible for adding a feature description in this file, or providing
 an example in an example file in the module.
 
+### Link with target ###
+
+The field uses Drupal's standard link validation for URI structure, allowed
+protocols, internal route validity, access, and the configured link type. It does
+not check whether an external destination returns HTTP 404.
+
+The Transform API plugin omits stored links that cannot be converted to a URL,
+so invalid legacy content does not interrupt the page response. Editors should
+still correct those values.
+
+After updating this module, rebuild Drupal caches (`drush cr`) so the field
+plugin's validation constraints are rediscovered. No database update is required.
+
+Regression tests are in `tests/src/Kernel` and `tests/src/Unit`. Run them from a
+Drupal checkout with its test dependencies and Transform API installed:
+
+```sh
+SIMPLETEST_DB=sqlite://localhost/:memory: vendor/bin/phpunit \
+  -c web/core/phpunit.xml.dist web/modules/contrib/premium_tools/tests
+```
+
+Adjust `web` to the site's document root (for example, `webroot`).
+
 ### Ajax Commands ###
 
 #### The 'ScrollTo' Ajax Command
